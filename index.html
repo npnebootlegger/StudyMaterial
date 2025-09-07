@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning Assignment Solutions</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #6e8efb;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        h3 {
+            color: #a777e3;
+            margin: 20px 0 10px;
+        }
+        
+        .chapter {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #6e8efb;
+            margin-right: 8px;
+        }
+        
+        .answer {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #a777e3;
+            margin-top: 10px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .diagram {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            text-align: center;
+            overflow-x: auto;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .toggle-btn {
+            background-color: #6e8efb;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .toggle-btn:hover {
+            background-color: #5a7df9;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .chapter {
+                padding: 15px;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Machine Learning Assignment Solutions</h1>
+        <p>BCA 8th Semester - Complete Question Bank with Detailed Answers</p>
+    </header>
+
+    <div class="chapter">
+        <h2>Chapter 1: Introduction to Machine Learning</h2>
+        
+        <div class="question">
+            <p><span class="question-number">1.</span> Difference between training data and testing data.</p>
+            <div class="answer">
+                <table>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Training Data</th>
+                        <th>Testing Data</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Purpose</strong></td>
+                        <td>Used to <strong>train</strong> the machine learning model</td>
+                        <td>Used to <strong>evaluate</strong> the performance of the trained model</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Size</strong></td>
+                        <td>Typically a larger portion (e.g., 60-80%)</td>
+                        <td>Typically a smaller portion (e.g., 20-40%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Usage</strong></td>
+                        <td>Used during model building for learning parameters</td>
+                        <td>Used after training for unbiased performance estimation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Leakage</strong></td>
+                        <td>Model sees both features and target labels</td>
+                        <td>Model only sees features; target labels are hidden</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">2.</span> Differentiate between supervised, unsupervised and reinforcement learning.</p>
+            <div class="answer">
+                <table>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Supervised Learning</th>
+                        <th>Unsupervised Learning</th>
+                        <th>Reinforcement Learning</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Input Data</strong></td>
+                        <td>Labeled data (features + output labels)</td>
+                        <td>Unlabeled data (only features)</td>
+                        <td>No predefined data; learns from environment</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Goal</strong></td>
+                        <td>Learn mapping for prediction</td>
+                        <td>Find hidden patterns or groupings</td>
+                        <td>Learn actions that maximize reward</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Feedback</strong></td>
+                        <td>Direct feedback (correct answers provided)</td>
+                        <td>No feedback</td>
+                        <td>Delayed evaluative feedback (reward/punishment)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Examples</strong></td>
+                        <td>Spam filtering, price prediction</td>
+                        <td>Customer segmentation</td>
+                        <td>Game playing, robotics</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">3.</span> What are issues in Machine Learning?</p>
+            <div class="answer">
+                <p>Key issues in machine learning include:</p>
+                <ul>
+                    <li><strong>Poor Quality Data:</strong> Noisy, incomplete, or erroneous data leads to poor performance</li>
+                    <li><strong>Underfitting:</strong> Model is too simple to capture data patterns</li>
+                    <li><strong>Overfitting:</strong> Model is too complex and learns noise instead of patterns</li>
+                    <li><strong>Bias-Variance Trade-off:</strong> Fundamental challenge in model optimization</li>
+                    <li><strong>Curse of Dimensionality:</strong> Performance decreases as number of features grows</li>
+                    <li><strong>Feature Selection & Engineering:</strong> Challenging but crucial for success</li>
+                    <li><strong>Data Leakage:</strong> When external information improperly influences the model</li>
+                    <li><strong>Interpretability:</strong> Complex models can be "black boxes"</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">4.</span> What do you mean by concept of learning?</p>
+            <div class="answer">
+                <p>In machine learning, "learning" is a process that improves a system's performance on a specific task through <strong>experience</strong> (data). Formally, a computer program learns from experience <strong>E</strong> with respect to some class of tasks <strong>T</strong> and performance measure <strong>P</strong>, if its performance at tasks in T, as measured by P, improves with experience E.</p>
+                <ul>
+                    <li><strong>Task (T):</strong> What the model is supposed to do (e.g., classify emails)</li>
+                    <li><strong>Experience (E):</strong> The data it learns from (e.g., labeled emails)</li>
+                    <li><strong>Performance (P):</strong> Metric to evaluate performance (e.g., accuracy)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">5.</span> What is overfitting? How can you avoid it?</p>
+            <div class="answer">
+                <p><strong>Overfitting</strong> occurs when a model learns the training data too well, including its noise and random fluctuations. This results in a complex model that fails to generalize to new, unseen data.</p>
+                <p><strong>How to avoid overfitting:</strong></p>
+                <ul>
+                    <li><strong>Cross-Validation:</strong> Use k-fold cross-validation for robust performance estimation</li>
+                    <li><strong>Simplify the Model:</strong> Use simpler algorithms or reduce complexity</li>
+                    <li><strong>Regularization:</strong> Add penalty for complexity to loss function</li>
+                    <li><strong>More Training Data:</strong> Helps algorithm learn true patterns better</li>
+                    <li><strong>Early Stopping:</strong> Stop training when validation performance degrades</li>
+                    <li><strong>Ensemble Methods:</strong> Use methods like Random Forest to reduce variance</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">6.</span> What is training set and test set in ML model? How much data will be allocated for training, validation and test set?</p>
+            <div class="answer">
+                <ul>
+                    <li><strong>Training Set:</strong> The subset of data used to train the model (i.e., estimate its parameters)</li>
+                    <li><strong>Validation Set:</strong> A subset used to provide an unbiased evaluation during model tuning</li>
+                    <li><strong>Test Set:</strong> The subset used to provide an unbiased final evaluation of the model</li>
+                </ul>
+                <p><strong>Typical Allocations:</strong></p>
+                <ul>
+                    <li>A common split is <strong>60-20-20</strong> or <strong>70-15-15</strong> for training, validation, and test sets</li>
+                    <li>For larger datasets: <strong>80% training</strong> and <strong>20% testing</strong>, with a portion of training set used for validation</li>
+                    <li>Gold standard: Use <strong>k-fold cross-validation</strong> on training set with a hold-out test set</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">7.</span> What are the applications of ML in real time?</p>
+            <div class="answer">
+                <ul>
+                    <li><strong>Recommendation Systems:</strong> Netflix, Amazon, YouTube suggesting content/products</li>
+                    <li><strong>Speech Recognition:</strong> Siri, Alexa, Google Assistant</li>
+                    <li><strong>Image Recognition:</strong> Facebook photo tagging, medical image analysis</li>
+                    <li><strong>Natural Language Processing (NLP):</strong> Google Translate, ChatGPT, spam filters</li>
+                    <li><strong>Autonomous Vehicles:</strong> Self-driving cars from Tesla, Waymo</li>
+                    <li><strong>Fraud Detection:</strong> Credit card companies detecting unusual transactions</li>
+                    <li><strong>Predictive Maintenance:</strong> Manufacturing industries predicting machine failure</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">8.</span> What is meant by semi-supervised learning?</p>
+            <div class="answer">
+                <p><strong>Semi-supervised learning</strong> is a learning paradigm that uses both <strong>a small amount of labeled data</strong> and <strong>a large amount of unlabeled data</strong> for training. It sits between supervised learning (with labeled data only) and unsupervised learning (with unlabeled data only).</p>
+                <p>The core idea is that the unlabeled data, when used in conjunction with the small labeled dataset, can produce a significant improvement in learning accuracy. The model uses the structure of the unlabeled data to better understand the overall problem and generalize better.</p>
+                <p><strong>Example:</strong> Identifying a person in a photo. Labeling every pixel in an image is hard (unsupervised), but having a few labeled images (supervised) can help an algorithm learn to label the rest.</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">9.</span> What is Bias and Variance in a Machine Learning model?</p>
+            <div class="answer">
+                <ul>
+                    <li><strong>Bias:</strong> The error due to overly simplistic assumptions in the learning algorithm. High bias can cause the model to <strong>miss relevant relations</strong> between features and target outputs (underfitting).
+                        <br><em>Analogy:</em> Consistently missing the bullseye in the same direction.</li>
+                    <li><strong>Variance:</strong> The error due to too much complexity in the learning algorithm. High variance can cause the model to model the <strong>random noise</strong> in the training data (overfitting).
+                        <br><em>Analogy:</em> Hitting different spots all around the bullseye but never consistently on it.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">10.</span> What is Trade-off Between Bias and Variance.</p>
+            <div class="answer">
+                <p>The <strong>bias-variance trade-off</strong> is a fundamental concept in ML stating that it is impossible to simultaneously minimize both bias and variance.</p>
+                <ul>
+                    <li><strong>Increasing model complexity</strong> lowers bias but increases variance</li>
+                    <li><strong>Decreasing model complexity</strong> increases bias but lowers variance</li>
+                </ul>
+                <p>The goal of any machine learning algorithm is to achieve <strong>low bias and low variance</strong>. In practice, this is very difficult. The optimal model complexity is where the total error (bias² + variance + irreducible error) is minimized. We must find the right balance where the model is complex enough to capture the patterns in the data but simple enough to avoid fitting the noise.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="chapter">
+        <h2>Chapter 2: Core Algorithms - Part 1</h2>
+        
+        <div class="question">
+            <p><span class="question-number">1.</span> Greedily learn a decision tree using ID3 algorithm and draw the tree.</p>
+            <div class="answer">
+                <p>Let's use a simple "Play Tennis" dataset:</p>
+                <table>
+                    <tr>
+                        <th>Day</th>
+                        <th>Outlook</th>
+                        <th>Temp</th>
+                        <th>Humidity</th>
+                        <th>Wind</th>
+                        <th>PlayTennis?</th>
+                    </tr>
+                    <tr>
+                        <td>D1</td>
+                        <td>Sunny</td>
+                        <td>Hot</td>
+                        <td>High</td>
+                        <td>Weak</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>D2</td>
+                        <td>Sunny</td>
+                        <td>Hot</td>
+                        <td>High</td>
+                        <td>Strong</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>D3</td>
+                        <td>Overcast</td>
+                        <td>Hot</td>
+                        <td>High</td>
+                        <td>Weak</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>D4</td>
+                        <td>Rain</td>
+                        <td>Mild</td>
+                        <td>High</td>
+                        <td>Weak</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>D5</td>
+                        <td>Rain</td>
+                        <td>Cool</td>
+                        <td>Normal</td>
+                        <td>Weak</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>D6</td>
+                        <td>Rain</td>
+                        <td>Cool</td>
+                        <td>Normal</td>
+                        <td>Strong</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>D7</td>
+                        <td>Overcast</td>
+                        <td>Cool</td>
+                        <td>Normal</td>
+                        <td>Strong</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>D8</td>
+                        <td>Sunny</td>
+                        <td>Mild</td>
+                        <td>High</td>
+                        <td>Weak</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>D9</td>
+                        <td>Sunny</td>
+                        <td>Cool</td>
+                        <td>Normal</td>
+                        <td>Weak</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>D10</td>
+                        <td>Rain</td>
+                        <td>Mild</td>
+                        <td>Normal</td>
+                        <td>Weak</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>D11</td>
+                        <td>Sunny</td>
+                        <td>Mild</td>
+                        <td>Normal</td>
+                        <td>Strong</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>D12</td>
+                        <td>Overcast</td>
+                        <td>Mild</td>
+                        <td>High</td>
+                        <td>Strong</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>D13</td>
+                        <td>Overcast</td>
+                        <td>Hot</td>
+                        <td>Normal</td>
+                        <td>Weak</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>D14</td>
+                        <td>Rain</td>
+                        <td>Mild</td>
+                        <td>High</td>
+                        <td>Strong</td>
+                        <td>No</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Steps:</strong></p>
+                <ol>
+                    <li>Calculate entropy of the target attribute</li>
+                    <li>Calculate information gain for each attribute</li>
+                    <li>Select attribute with highest information gain</li>
+                    <li>Split dataset on that feature</li>
+                    <li>Recurse on subsets</li>
+                </ol>
+                
+                <p><strong>Final Decision Tree:</strong></p>
+                <div class="diagram">
+                    <p>Outlook</p>
+                    <p>├── Sunny → Humidity</p>
+                    <p>│   ├── High → No</p>
+                    <p>│   └── Normal → Yes</p>
+                    <p>├── Overcast → Yes</p>
+                    <p>└── Rain → Wind</p>
+                    <p>    ├── Weak → Yes</p>
+                    <p>    └── Strong → No</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">2.</span> Discuss Entropy in ID3 algorithm with an example.</p>
+            <div class="answer">
+                <p><strong>Entropy</strong> measures the impurity or uncertainty in a dataset. In the context of ID3, it quantifies how mixed the classes are in a given subset of data. A high entropy means the data is impure (a mix of many classes), while low entropy means it is pure (mostly one class).</p>
+                
+                <p><strong>Formula:</strong> Entropy(S) = -∑ pᵢ log₂ pᵢ</p>
+                <p>Where S is the dataset and pᵢ is the proportion of instances belonging to class i.</p>
+                
+                <p><strong>Example:</strong> From the Play Tennis dataset, the entire dataset has 9 "Yes" and 5 "No".</p>
+                <p>Entropy(S) = - (9/14) log₂(9/14) - (5/14) log₂(5/14) ≈ 0.940</p>
+                <p>This high value (max is 1.0) indicates the dataset is quite impure.</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">3.</span> Compare Entropy and Information gain in ID3 with an example.</p>
+            <div class="answer">
+                <table>
+                    <tr>
+                        <th>Concept</th>
+                        <th>Description</th>
+                        <th>Purpose in ID3</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Entropy</strong></td>
+                        <td>Measures the <strong>impurity</strong> or disorder of a set of data</td>
+                        <td>To calculate the current uncertainty in the target variable before we split</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Information Gain</strong></td>
+                        <td>Measures the <strong>reduction in entropy</strong> after splitting the data on an attribute</td>
+                        <td>To decide which attribute to split on at a node. The attribute with the <strong>highest IG</strong> is chosen</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Example:</strong></p>
+                <p>The initial entropy of the whole dataset was <strong>0.940</strong>.</p>
+                <p>After splitting on the Outlook attribute, the weighted average entropy of the subsets (Sunny, Overcast, Rain) was <strong>0.693</strong>.</p>
+                <p>The <strong>Information Gain</strong> for Outlook is 0.940 - 0.693 = <strong>0.247</strong>. This is the amount of uncertainty about the target that was reduced by splitting on Outlook.</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">4.</span> Discuss Inductive Bias with respect to Decision Tree Learning.</p>
+            <div class="answer">
+                <p><strong>Inductive bias</strong> is the set of assumptions a learning algorithm makes in order to generalize beyond the training data. Since multiple models can fit the same training data, bias is what makes the algorithm prefer one model over another.</p>
+                
+                <p>The inductive bias of the <strong>ID3 Decision Tree algorithm</strong> is its preference for:</p>
+                <ol>
+                    <li><strong>Shorter Trees:</strong> It uses a greedy, top-down search and chooses the attribute with the highest information gain first. This heuristic favors simpler trees that place the most informative attributes near the root, leading to shorter trees on average. This is a bias towards simplicity (Occam's Razor).</li>
+                    <li><strong>Trees that place features with high information gain closer to the root:</strong> This is the specific mechanism (the information gain heuristic) it uses to implement the preference for shorter trees.</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">5.</span> What type of problem are best suited for decision tree learning?</p>
+            <div class="answer">
+                <p>Decision trees are best suited for problems with these characteristics:</p>
+                <ul>
+                    <li><strong>Instances are represented as attribute-value pairs</strong></li>
+                    <li>The target function has <strong>discrete output values</strong> (classification)</li>
+                    <li>The training data may contain <strong>errors</strong> (noise)</li>
+                    <li>The training data may contain <strong>missing values</strong></li>
+                    <li><strong>Interpretability</strong> is important</li>
+                    <li>The problem requires a <strong>non-linear decision boundary</strong></li>
+                </ul>
+                
+                <p>They are less suited for problems where the goal is to predict a continuous target (though possible, other methods are often better) or tasks where the underlying relationship is very complex and would require an extremely large, deep tree (which would likely overfit).</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">6.</span> What are the steps of ID3 algorithm. Explain the capabilities and limitation of ID3.</p>
+            <div class="answer">
+                <p><strong>Steps of the ID3 Algorithm:</strong></p>
+                <ol>
+                    <li>Start with the entire dataset as the root node</li>
+                    <li>Calculate the entropy of the target attribute for the current node</li>
+                    <li>For each feature, calculate the information gain from splitting on that feature</li>
+                    <li>Select the feature with the highest information gain</li>
+                    <li>Split the dataset on that feature, creating a new branch for each value</li>
+                    <li>Recurse on each newly created branch using the remaining features</li>
+                    <li>Stop when:
+                        <ul>
+                            <li>All instances in a node belong to the same class (it becomes a leaf node)</li>
+                            <li>There are no more features left to split on (assign the majority class)</li>
+                            <li>A predefined stopping condition is met (e.g., max depth)</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <p><strong>Capabilities of ID3:</strong></p>
+                <ul>
+                    <li>Simple to understand, interpret, and visualize</li>
+                    <li>Can handle both categorical and numerical data</li>
+                    <li>Requires little data preprocessing</li>
+                    <li>Models non-linear relationships</li>
+                </ul>
+                
+                <p><strong>Limitations of ID3:</strong></p>
+                <ul>
+                    <li>Prone to Overfitting</li>
+                    <li>Greedy Nature (doesn't guarantee optimal global tree)</li>
+                    <li>Sensitive to Small Data Changes</li>
+                    <li>Biased towards features with more levels</li>
+                    <li>Cannot handle missing values directly</li>
+                    <li>Struggles with regression tasks</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">7.</span> What is Support Vector Machine? Discuss in detail.</p>
+            <div class="answer">
+                <p>A <strong>Support Vector Machine (SVM)</strong> is a powerful supervised learning algorithm used for both classification and regression. Its core idea is simple yet effective: find the optimal hyperplane that best separates the classes in the feature space.</p>
+                
+                <p><strong>Key Concepts:</strong></p>
+                <ol>
+                    <li><strong>Hyperplane:</strong> In a 2D space, a hyperplane is a line. In 3D, it's a plane. In higher dimensions, it's a decision boundary. For a classification task, the goal is to find the hyperplane that has the maximum margin.</li>
+                    <li><strong>Margin:</strong> The distance between the hyperplane and the closest data points from each class. These closest points are called support vectors.</li>
+                    <li><strong>Support Vectors:</strong> These are the data points that lie closest to the decision boundary. They are the most critical points, as moving them would change the position of the hyperplane. The entire model is defined only by these support vectors.</li>
+                    <li><strong>Kernel Trick:</strong> SVMs can efficiently perform non-linear classification using the kernel trick. Kernels implicitly map the input features into higher-dimensional feature spaces where a linear hyperplane can be found.</li>
+                </ol>
+                
+                <p><strong>Why Maximum Margin?</strong> The hyperplane with the largest margin is more robust and has better generalization ability to unseen data. It is less sensitive to noise and reduces the risk of overfitting.</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">8.</span> Explain the concept of linear regression.</p>
+            <div class="answer">
+                <p><strong>Linear Regression</strong> is a fundamental supervised learning algorithm used for predicting a continuous numeric value (regression). It models the relationship between a dependent variable (target) and one or more independent variables (features) by fitting a linear equation to the observed data.</p>
+                
+                <ul>
+                    <li><strong>Simple Linear Regression:</strong> Involves one independent variable
+                        <br>Equation: y = β₀ + β₁x
+                        <br>Where y is the predicted value, β₀ is the y-intercept, β₁ is the slope/coefficient, and x is the input feature</li>
+                    <li><strong>Multiple Linear Regression:</strong> Involves multiple independent variables
+                        <br>Equation: y = β₀ + β₁x₁ + β₂x₂ + ... + βₙxₙ</li>
+                </ul>
+                
+                <p><strong>How it works (Ordinary Least Squares):</strong> The algorithm finds the best-fitting line by minimizing the Sum of Squared Errors (SSE). The error is the difference between the actual value (yᵢ) and the predicted value (ŷᵢ). It finds the parameters (β₀, β₁, ...) that minimize SSE = ∑(yᵢ - ŷᵢ)².</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">9.</span> What are problem of Decision Tree learning.</p>
+            <div class="answer">
+                <ol>
+                    <li><strong>Overfitting:</strong> The primary problem. Trees can become too complex and learn noise</li>
+                    <li><strong>High Variance:</strong> Small changes in the data can result in a completely different tree</li>
+                    <li><strong>Biased Towards Features with Many Levels:</strong> Features with more categories can appear more informative than they are</li>
+                    <li><strong>Not Suitable for Extrapolation:</strong> Trees are poor at predicting outside the range of the training data</li>
+                    <li><strong>Instability:</strong> Due to their hierarchical nature, an error at the top node propagates to all nodes below it</li>
+                    <li><strong>Greedy Algorithm:</strong> The locally optimal split at a node may not lead to a globally optimal tree</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">10.</span> Explain the concept of Entropy and Information gain.</p>
+            <div class="answer">
+                <p><strong>Entropy</strong> measures the impurity or uncertainty in a dataset. In the context of ID3, it quantifies how mixed the classes are in a given subset of data.</p>
+                <p><strong>Formula:</strong> Entropy(S) = -∑ pᵢ log₂ pᵢ</p>
+                
+                <p><strong>Information Gain</strong> measures the reduction in entropy after splitting the data on an attribute. It represents how much uncertainty about the target was reduced by splitting on a particular attribute.</p>
+                <p><strong>Formula:</strong> IG(S, A) = Entropy(S) - ∑ [|Sᵥ|/|S| * Entropy(Sᵥ)]</p>
+                <p>Where S is the dataset, A is the attribute, and Sᵥ is the subset of S where attribute A has value v.</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">11.</span> What Is meant by deterministic algorithm?</p>
+            <div class="answer">
+                <p>A <strong>deterministic algorithm</strong> is an algorithm that, given a particular input, will always produce the same output. The machine's state and the sequence of operations are wholly predictable and reproducible. There is no randomness involved in the process.</p>
+                
+                <p><strong>Example:</strong> The ID3 algorithm is deterministic. If you run it on the same dataset multiple times, it will produce the exact same decision tree every time.</p>
+                
+                <p><strong>Counter-Example:</strong> Training a Neural Network involves initializing weights randomly and using stochastic gradient descent, which introduces randomness. Running it twice on the same data will likely yield two slightly different models.</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">12.</span> How do you design an email spam filter?</p>
+            <div class="answer">
+                <ol>
+                    <li><strong>Data Collection:</strong> Gather a large dataset of emails labeled as "spam" or "ham" (not spam)</li>
+                    <li><strong>Feature Extraction (Text to Numbers):</strong>
+                        <ul>
+                            <li><strong>Preprocessing:</strong> Convert text to lowercase, remove punctuation/stop words, perform stemming/lemmatization</li>
+                            <li><strong>Create Features:</strong> Use a Bag-of-Words model or TF-IDF. Each unique word becomes a feature</li>
+                        </ul>
+                    </li>
+                    <li><strong>Model Selection:</strong> Choose a classification algorithm. Naïve Bayes is historically very popular and effective for text classification</li>
+                    <li><strong>Training:</strong> Feed the feature vectors of the labeled emails and their corresponding labels into the chosen algorithm</li>
+                    <li><strong>Evaluation & Tuning:</strong> Test the model on a held-out test set. Use metrics like Accuracy, Precision, Recall, and F1-score</li>
+                    <li><strong>Deployment:</strong> Integrate the trained model into the email server</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">13.</span> What is Kernal SVM?</p>
+            <div class="answer">
+                <p>A <strong>Kernel SVM</strong> is a variant of the Support Vector Machine algorithm that uses the kernel trick to perform non-linear classification.</p>
+                
+                <ul>
+                    <li><strong>The Problem:</strong> Data is often not linearly separable in its original feature space</li>
+                    <li><strong>The Solution:</strong> The kernel trick maps the original input features into a higher-dimensional feature space where the data becomes linearly separable</li>
+                    <li><strong>The "Trick":</strong> Kernels are special functions that compute the dot product of vectors in the higher-dimensional space without ever explicitly calculating the coordinates of the vectors in that space</li>
+                </ul>
+                
+                <p><strong>Common Kernels:</strong></p>
+                <ul>
+                    <li><strong>Linear:</strong> K(x, x') = x · x' (for linearly separable data)</li>
+                    <li><strong>Polynomial:</strong> K(x, x') = (x · x' + c)^d</li>
+                    <li><strong>Radial Basis Function (RBF):</strong> K(x, x') = exp(-γ ||x - x'||²) (the most popular)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">14.</span> Compare classification and regression.</p>
+            <div class="answer">
+                <table>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Classification</th>
+                        <th>Regression</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Goal</strong></td>
+                        <td>Predict a discrete categorical label</td>
+                        <td>Predict a continuous numeric quantity</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Output</strong></td>
+                        <td>Class label (e.g., "spam", "not spam")</td>
+                        <td>Continuous value (e.g., price, temperature)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evaluation Metrics</strong></td>
+                        <td>Accuracy, Precision, Recall, F1-Score</td>
+                        <td>Mean Squared Error, Mean Absolute Error, R²</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Algorithms</strong></td>
+                        <td>Logistic Regression, Decision Trees, SVM</td>
+                        <td>Linear Regression, Polynomial Regression</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nature of Predicted Variable</strong></td>
+                        <td>Qualitative</td>
+                        <td>Quantitative</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="chapter">
+        <h2>Chapter 3: Core Algorithms - Part 2</h2>
+        
+        <div class="question">
+            <p><span class="question-number">1.</span> Explain the concept of Bayes Theorem with an example.</p>
+            <div class="answer">
+                <p><strong>Bayes' Theorem</strong> describes the probability of an event based on prior knowledge of conditions related to the event. It provides a way to update beliefs (probabilities) in light of new evidence.</p>
+                
+                <p><strong>Formula:</strong> P(A|B) = [P(B|A) × P(A)] / P(B)</p>
+                <ul>
+                    <li>P(A|B) is the posterior probability: the probability of A given evidence B</li>
+                    <li>P(B|A) is the likelihood: the probability of evidence B given that A is true</li>
+                    <li>P(A) is the prior probability: the initial probability of A</li>
+                    <li>P(B) is the marginal probability: the total probability of evidence B</li>
+                </ul>
+                
+                <p><strong>Example: Medical Testing</strong></p>
+                <ul>
+                    <li>Suppose a disease affects 1% of a population (P(Disease) = 0.01)</li>
+                    <li>A test for the disease is 99% accurate: it gives a positive result for 99% of sick people (P(+ | Disease) = 0.99) and a negative result for 99% of healthy people (P(- | Healthy) = 0.99)</li>
+                    <li><strong>Question:</strong> If a person tests positive, what is the probability they actually have the disease? (P(Disease | +))</li>
+                </ul>
+                
+                <p>Using Bayes' Theorem:</p>
+                <p>P(Disease | +) = [P(+ | Disease) × P(Disease)] / P(+)</p>
+                <p>We need P(+), the total probability of testing positive:</p>
+                <p>P(+) = P(+ | Disease)P(Disease) + P(+ | Healthy)P(Healthy) = (0.99)(0.01) + (0.01)(0.99) = 0.0099 + 0.0099 = 0.0198</p>
+                <p>P(Disease | +) = (0.99 × 0.01) / 0.0198 = 0.0099 / 0.0198 = 0.5</p>
+                
+                <p>So, even with a "99% accurate" test, there's only a 50% chance a person who tests positive actually has the disease. This demonstrates the importance of prior probability.</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">2.</span> Explain Bayesian Belief Network and conditional independence with example.</p>
+            <div class="answer">
+                <p>A <strong>Bayesian Belief Network (BBN)</strong> or <strong>Bayes Net</strong> is a probabilistic graphical model that represents a set of variables and their conditional dependencies via a Directed Acyclic Graph (DAG). Nodes represent random variables, and edges represent conditional dependencies.</p>
+                
+                <p><strong>Conditional Independence</strong> is key to BBNs. Two variables (A, B) are conditionally independent given a third variable (C) if, once C is known, knowing A provides no additional information about B, and vice versa. BBNs compactly encode these conditional independence relationships.</p>
+                
+                <p><strong>Example: Lawn Wetness</strong></p>
+                <ul>
+                    <li><strong>Variables:</strong>
+                        <ul>
+                            <li>Rain (R): Yes/No</li>
+                            <li>Sprinkler (S): On/Off</li>
+                            <li>Lawn Wet (W): Yes/No</li>
+                        </ul>
+                    </li>
+                    <li><strong>Dependencies:</strong>
+                        <ul>
+                            <li>Rain can cause the Lawn to be Wet</li>
+                            <li>Sprinkler can cause the Lawn to be Wet</li>
+                            <li>Rain affects the Sprinkler (people don't turn it on if it's raining)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Conditional Independence:</strong>
+                        <ul>
+                            <li>If we know the Lawn is Wet (W=True), then Rain and Sprinkler become dependent. If the sprinkler was off, it must have rained</li>
+                            <li>However, if we do NOT know the state of the Lawn, Rain and Sprinkler are not independent because they are related</li>
+                            <li>Crucially, if we know whether it rained, then the Sprinkler and the Lawn Wet might be independent</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">3.</span> What are Bayesian Belief Network? Where are they used?</p>
+            <div class="answer">
+                <p><strong>Bayesian Belief Networks (BBNs)</strong> are probabilistic graphical models that represent a set of variables and their conditional dependencies via a Directed Acyclic Graph (DAG). They provide a compact representation of joint probability distributions and efficiently encode conditional independence relationships.</p>
+                
+                <p><strong>Where are they used?</strong></p>
+                <p>BBNs are used in situations that require reasoning under uncertainty:</p>
+                <ul>
+                    <li><strong>Medical Diagnosis:</strong> Modeling diseases and symptoms</li>
+                    <li><strong>Risk Management & Decision Support Systems:</strong> In finance and engineering</li>
+                    <li><strong>Genetics:</strong> To model gene regulatory networks</li>
+                    <li><strong>Information Retrieval:</strong> For building intelligent search engines</li>
+                    <li><strong>Spam Filtering:</strong> Early versions used naive Bayes (a very simple BBN)</li>
+                    <li><strong>Robotics:</strong> For sensor fusion and tracking</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">4.</span> Explain the K- Nearest Neighbour algorithm with neat diagram.</p>
+            <div class="answer">
+                <p><strong>K-Nearest Neighbors (k-NN)</strong> is a simple, instance-based learning algorithm used for both classification and regression.</p>
+                
+                <p><strong>How it works (for classification):</strong></p>
+                <ol>
+                    <li><strong>Store Data:</strong> The algorithm simply stores all the training data (it's a "lazy learner")</li>
+                    <li><strong>Choose k:</strong> Select the number k of neighbors to consider</li>
+                    <li><strong>Calculate Distance:</strong> For a new data point, calculate the distance to every training instance</li>
+                    <li><strong>Find Neighbors:</strong> Identify the k training instances that are closest to the query point</li>
+                    <li><strong>Vote:</strong> For classification, the output is the most common class among these k neighbors</li>
+                </ol>
+                
+                <p><strong>Diagram:</strong></p>
+                <div class="diagram">
+                    <p>Imagine a 2D plot with classes Triangle and Star. A new Circle point needs to be classified.</p>
+                    <p>With k=3, we look at the 3 closest points. If 2 are triangles and 1 is a star, the circle is classified as a triangle.</p>
+                    <p>With k=7, we look at the 7 closest points. If 3 are triangles and 4 are stars, the circle is classified as a star.</p>
+                    <p style="margin-top: 15px;">[Visual representation would show points with different shapes and circles around query point]</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">5.</span> What is 'naïve' in the 'naïve bayes' classifier?</p>
+            <div class="answer">
+                <p>The "naïve" assumption in the Naïve Bayes classifier is that all the features (attributes) used to describe an instance are <strong>conditionally independent</strong> of each other, <strong>given</strong> the class label.</p>
+                
+                <p>This is a very strong and often incorrect assumption in the real world (e.g., in text classification, the appearance of the word "money" might be dependent on the appearance of the word "dollar"). However, despite this oversimplification, Naïve Bayes classifiers often perform remarkably well, especially in text classification.</p>
+                
+                <p>This assumption is "naïve" because it naively assumes that features don't interact with each other. The benefit is that it dramatically simplifies the computation of the posterior probability P(Class | Features), making the model very fast, easy to implement, and requiring relatively little training data.</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">6.</span> What is Support vector in SVM?</p>
+            <div class="answer">
+                <p><strong>Support Vectors</strong> are the data points that lie closest to the decision boundary (hyperplane). They are the most difficult points to classify and are directly responsible for the position and orientation of the hyperplane.</p>
+                
+                <p>If you move a support vector, the hyperplane will move. All other data points are irrelevant for defining the hyperplane. This makes SVMs memory efficient, as the entire model is defined only by these support vectors.</p>
+                
+                <p>The distance between the support vectors and the hyperplane is called the <strong>margin</strong>, and SVMs aim to maximize this margin to create the most robust decision boundary.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="chapter">
+        <h2>Chapter 4: Core Algorithms - Part 3</h2>
+        
+        <div class="question">
+            <p><span class="question-number">1.</span> What is Clustering? Explain K-means algorithm with an example.</p>
+            <div class="answer">
+                <p><strong>Clustering</strong> is an unsupervised learning task that aims to group a set of objects in such a way that objects in the same group (cluster) are more similar to each other than to those in other groups.</p>
+                
+                <p><strong>K-means Algorithm Steps:</strong></p>
+                <ol>
+                    <li><strong>Initialize:</strong> Randomly choose K data points as the initial cluster centroids</li>
+                    <li><strong>Assignment Step:</strong> For each data point, calculate distance to each centroid. Assign the point to the cluster of the nearest centroid</li>
+                    <li><strong>Update Step:</strong> For each cluster, recalculate the centroid as the mean of all points currently assigned to that cluster</li>
+                    <li><strong>Repeat:</strong> Repeat steps 2 and 3 until either:
+                        <ul>
+                            <li>The centroids no longer change significantly</li>
+                            <li>The assignments of points to clusters no longer change</li>
+                            <li>A maximum number of iterations is reached</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <p><strong>Example:</strong></p>
+                <p>Let's cluster points in 2D: A1(2,10), A2(2,5), A3(8,4), B1(5,8), B2(7,5), B3(6,4), C1(1,2), C2(4,9). Let k=3.</p>
+                <ol>
+                    <li>Initialize with A1(2,10), B1(5,8), C1(1,2) as initial centroids (Cluster 1, 2, 3)</li>
+                    <li>Assign points to nearest centroid</li>
+                    <li>Recalculate centroids based on assigned points</li>
+                    <li>Repeat until clusters stabilize</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">2.</span> Define</p>
+            <div class="answer">
+                <p>a) <strong>Prior Probability:</strong> The initial probability of an event before any new evidence is taken into account. It represents what we know about the variable before getting any evidence.</p>
+                
+                <p>b) <strong>Conditional Probability:</strong> The probability of an event occurring given that another event has already occurred. Denoted as P(A|B), the probability of A given B.</p>
+                
+                <p>c) <strong>Posterior Probability:</strong> The revised probability of an event occurring after taking into account new evidence. It is calculated using Bayes' theorem and combines the prior probability with the new evidence.</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">3.</span> Explain the concept of Naïve Bayes Classifier with an example.</p>
+            <div class="answer">
+                <p>The <strong>Naïve Bayes Classifier</strong> is a probabilistic classifier based on Bayes' theorem with the "naïve" assumption of conditional independence between every pair of features given the class label.</p>
+                
+                <p><strong>How it works:</strong></p>
+                <ol>
+                    <li>Calculate the prior probability for each class based on the training data</li>
+                    <li>For each feature, calculate the conditional probability given each class</li>
+                    <li>For a new instance, calculate the posterior probability for each class using Bayes' theorem</li>
+                    <li>Select the class with the highest posterior probability</li>
+                </ol>
+                
+                <p><strong>Example: Spam Filtering</strong></p>
+                <p>Let's say we want to classify an email with the words "win" and "money":</p>
+                <ul>
+                    <li>P(Spam) = 0.3 (30% of emails are spam)</li>
+                    <li>P(Not Spam) = 0.7 (70% are not spam)</li>
+                    <li>P("win"|Spam) = 0.4 (40% of spam emails contain "win")</li>
+                    <li>P("win"|Not Spam) = 0.05 (5% of non-spam emails contain "win")</li>
+                    <li>P("money"|Spam) = 0.3 (30% of spam emails contain "money")</li>
+                    <li>P("money"|Not Spam) = 0.01 (1% of non-spam emails contain "money")</li>
+                </ul>
+                
+                <p>Calculate posterior probabilities:</p>
+                <p>P(Spam|"win","money") ∝ P(Spam) × P("win"|Spam) × P("money"|Spam) = 0.3 × 0.4 × 0.3 = 0.036</p>
+                <p>P(Not Spam|"win","money") ∝ P(Not Spam) × P("win"|Not Spam) × P("money"|Not Spam) = 0.7 × 0.05 × 0.01 = 0.00035</p>
+                
+                <p>The email is classified as spam because P(Spam|"win","money") > P(Not Spam|"win","money")</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">4.</span> What is reinforcement learning?</p>
+            <div class="answer">
+                <p><strong>Reinforcement Learning (RL)</strong> is a type of machine learning where an agent learns to make decisions by performing actions in an environment to maximize a cumulative reward signal. It's learning by interaction and trial-and-error.</p>
+                
+                <p><strong>Key Components:</strong></p>
+                <ul>
+                    <li><strong>Agent:</strong> The learner/decision maker (e.g., a robot, a game-playing AI)</li>
+                    <li><strong>Environment:</strong> The world the agent interacts with</li>
+                    <li><strong>State (s):</strong> The current situation of the environment</li>
+                    <li><strong>Action (a):</strong> A move the agent can make</li>
+                    <li><strong>Reward (r):</strong> Immediate feedback from the environment after an action</li>
+                    <li><strong>Policy (π):</strong> The strategy or mapping from states to actions that the agent learns</li>
+                </ul>
+                
+                <p><strong>Example: Teaching a dog a trick</strong></p>
+                <ul>
+                    <li><strong>Agent:</strong> The dog</li>
+                    <li><strong>Environment:</strong> The room, the trainer</li>
+                    <li><strong>State:</strong> Current situation (e.g., trainer has a treat, dog is sitting)</li>
+                    <li><strong>Action:</strong> The dog's possible moves (sit, roll over, bark, stay)</li>
+                    <li><strong>Reward:</strong> The trainer gives a treat (+1) for correct behavior or says "no" (0) for incorrect behavior</li>
+                    <li><strong>Goal:</strong> The dog learns a policy to maximize the total number of treats</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">5.</span> Define clustering. What are the different types of clustering? Explain in detail.</p>
+            <div class="answer">
+                <p><strong>Clustering</strong> is an unsupervised learning technique that groups similar objects together while keeping dissimilar objects in different groups. The goal is to find inherent patterns or structures in data without prior knowledge of group memberships.</p>
+                
+                <p><strong>Types of Clustering:</strong></p>
+                <ol>
+                    <li><strong>Partitioning Clustering:</strong>
+                        <ul>
+                            <li>Divides data into non-overlapping subsets (clusters)</li>
+                            <li>Example: K-means, K-medoids</li>
+                        </ul>
+                    </li>
+                    <li><strong>Hierarchical Clustering:</strong>
+                        <ul>
+                            <li>Creates a tree of clusters (dendrogram)</li>
+                            <li>Can be agglomerative (bottom-up) or divisive (top-down)</li>
+                            <li>Example: AGNES, DIANA</li>
+                        </ul>
+                    </li>
+                    <li><strong>Density-based Clustering:</strong>
+                        <ul>
+                            <li>Forms clusters based on dense regions of data points</li>
+                            <li>Can find arbitrarily shaped clusters</li>
+                            <li>Example: DBSCAN, OPTICS</li>
+                        </ul>
+                    </li>
+                    <li><strong>Grid-based Clustering:</strong>
+                        <ul>
+                            <li>Divides the data space into a finite number of cells (grid structure)</li>
+                            <li>Fast processing time</li>
+                            <li>Example: STING, CLIQUE</li>
+                        </ul>
+                    </li>
+                    <li><strong>Model-based Clustering:</strong>
+                        <ul>
+                            <li>Assumes data is generated by a mixture of underlying probability distributions</li>
+                            <li>Example: Gaussian Mixture Models</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">6.</span> Explain PCA and its process with their applications.</p>
+            <div class="answer">
+                <p><strong>Principal Component Analysis (PCA)</strong> is a dimensionality reduction technique that transforms a large set of variables into a smaller one that still contains most of the information in the large set.</p>
+                
+                <p><strong>Process of PCA:</strong></p>
+                <ol>
+                    <li><strong>Standardize the data:</strong> Subtract the mean and scale to unit variance</li>
+                    <li><strong>Compute covariance matrix:</strong> Calculate how variables relate to each other</li>
+                    <li><strong>Calculate eigenvectors and eigenvalues:</strong> Identify the principal components (directions of maximum variance)</li>
+                    <li><strong>Sort eigenvalues and select principal components:</strong> Choose the top k eigenvectors that correspond to the largest eigenvalues</li>
+                    <li><strong>Project data onto new subspace:</strong> Transform the original data using the selected eigenvectors</li>
+                </ol>
+                
+                <p><strong>Applications of PCA:</strong></p>
+                <ul>
+                    <li><strong>Data Visualization:</strong> Reduce high-dimensional data to 2D or 3D for visualization</li>
+                    <li><strong>Noise Reduction:</strong> Remove components with small eigenvalues that may represent noise</li>
+                    <li><strong>Feature Extraction:</strong> Create new, uncorrelated features for machine learning models</li>
+                    <li><strong>Image Compression:</strong> Reduce storage requirements while preserving important features</li>
+                    <li><strong>Genetics:</strong> Analyze gene expression data and identify patterns</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">7.</span> Explain detail concept of K-mean.</p>
+            <div class="answer">
+                <p><strong>K-means clustering</strong> is a partitioning method that divides a dataset into K non-overlapping clusters where each data point belongs to only one cluster.</p>
+                
+                <p><strong>Detailed Concept:</strong></p>
+                <ol>
+                    <li><strong>Initialization:</strong> Randomly select K points as initial cluster centroids</li>
+                    <li><strong>Assignment:</strong> Assign each data point to the closest centroid based on Euclidean distance
+                        <ul>
+                            <li>For each point xᵢ, find the centroid μⱼ that minimizes distance: argminⱼ ||xᵢ - μⱼ||²</li>
+                        </ul>
+                    </li>
+                    <li><strong>Update:</strong> Recalculate centroids as the mean of all points assigned to that cluster
+                        <ul>
+                            <li>For each cluster j, calculate new centroid: μⱼ = (1/|Cⱼ|) ∑ xᵢ for xᵢ in Cⱼ</li>
+                        </ul>
+                    </li>
+                    <li><strong>Repeat:</strong> Iterate assignment and update steps until:
+                        <ul>
+                            <li>Centroids don't change significantly</li>
+                            <li>Cluster assignments remain constant</li>
+                            <li>Maximum iterations reached</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <p><strong>Key Characteristics:</strong></p>
+                <ul>
+                    <li>Requires specifying K (number of clusters) in advance</li>
+                    <li>Sensitive to initial centroid selection</li>
+                    <li>Works best with spherical clusters of similar size</li>
+                    <li>Minimizes within-cluster variance (inertia)</li>
+                    <li>Scalable to large datasets</li>
+                </ul>
+                
+                <p><strong>Limitations:</strong></p>
+                <ul>
+                    <li>Sensitive to outliers</li>
+                    <li>Assumes clusters are spherical and equally sized</li>
+                    <li>Different initializations can lead to different results</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">8.</span> Compare K-mean and KNN algorithm.</p>
+            <div class="answer">
+                <table>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>K-means</th>
+                        <th>K-Nearest Neighbors (KNN)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Type</strong></td>
+                        <td>Unsupervised learning (clustering)</td>
+                        <td>Supervised learning (classification/regression)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Goal</strong></td>
+                        <td>Group similar data points together</td>
+                        <td>Predict label/value based on nearest neighbors</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Training Phase</strong></td>
+                        <td>Computationally intensive</td>
+                        <td>No training (lazy learner)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>K meaning</strong></td>
+                        <td>Number of clusters</td>
+                        <td>Number of neighbors to consider</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Output</strong></td>
+                        <td>Cluster assignments</td>
+                        <td>Class label or continuous value</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Decision Process</strong></td>
+                        <td>Based on distance to centroids</td>
+                        <td>Based on distance to training instances</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Complexity</strong></td>
+                        <td>O(n×K×I×d) where I is iterations</td>
+                        <td>O(n×d) for prediction</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">9.</span> What are some common methods of reducing dimensionality?</p>
+            <div class="answer">
+                <p><strong>Dimensionality reduction</strong> techniques transform high-dimensional data into a lower-dimensional representation while preserving as much information as possible.</p>
+                
+                <p><strong>Common Methods:</strong></p>
+                <ol>
+                    <li><strong>Principal Component Analysis (PCA):</strong>
+                        <ul>
+                            <li>Linear transformation that finds directions of maximum variance</li>
+                            <li>Creates uncorrelated components</li>
+                        </ul>
+                    </li>
+                    <li><strong>Linear Discriminant Analysis (LDA):</strong>
+                        <ul>
+                            <li>Supervised method that finds features that maximize class separation</li>
+                        </ul>
+                    </li>
+                    <li><strong>t-Distributed Stochastic Neighbor Embedding (t-SNE):</strong>
+                        <ul>
+                            <li>Non-linear technique particularly good for visualization</li>
+                            <li>Preserves local structure and similarities</li>
+                        </ul>
+                    </li>
+                    <li><strong>Autoencoders:</strong>
+                        <ul>
+                            <li>Neural network-based approach that learns compressed representation</li>
+                            <li>Can capture non-linear relationships</li>
+                        </ul>
+                    </li>
+                    <li><strong>Feature Selection Methods:</strong>
+                        <ul>
+                            <li>Filter methods (e.g., correlation-based)</li>
+                            <li>Wrapper methods (e.g., recursive feature elimination)</li>
+                            <li>Embedded methods (e.g., Lasso regularization)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Multidimensional Scaling (MDS):</strong>
+                        <ul>
+                            <li>Preserves pairwise distances between data points</li>
+                        </ul>
+                    </li>
+                    <li><strong>Isomap:</strong>
+                        <ul>
+                            <li>Non-linear technique that preserves geodesic distances</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">10.</span> What is the difference between Entropy and Information Gain.</p>
+            <div class="answer">
+                <table>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Entropy</th>
+                        <th>Information Gain</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Definition</strong></td>
+                        <td>Measures impurity or uncertainty in a dataset</td>
+                        <td>Measures reduction in entropy after splitting on an attribute</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Formula</strong></td>
+                        <td>Entropy(S) = -∑ pᵢ log₂ pᵢ</td>
+                        <td>IG(S, A) = Entropy(S) - ∑ [|Sᵥ|/|S| * Entropy(Sᵥ)]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Purpose</strong></td>
+                        <td>Quantifies how mixed the classes are</td>
+                        <td>Measures how much an attribute improves classification</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Range</strong></td>
+                        <td>0 (pure) to 1 (impure) for binary classification</td>
+                        <td>0 to 1, higher values indicate better splits</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Usage in Decision Trees</strong></td>
+                        <td>Calculated for each node</td>
+                        <td>Used to select the best attribute to split on</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="chapter">
+        <h2>Chapter 5: Evaluating Machine Learning Models</h2>
+        
+        <div class="question">
+            <p><span class="question-number">1.</span> What is confusion matrix in Machine Learning?</p>
+            <div class="answer">
+                <p>A <strong>Confusion Matrix</strong> is a table used to describe the performance of a classification model on a set of test data for which the true values are known. It allows for detailed analysis of correct and incorrect predictions.</p>
+                
+                <p><strong>Structure for Binary Classification:</strong></p>
+                <table>
+                    <tr>
+                        <th rowspan="2">Actual</th>
+                        <th colspan="2">Predicted</th>
+                    </tr>
+                    <tr>
+                        <th>Negative</th>
+                        <th>Positive</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Negative</strong></td>
+                        <td>True Negative (TN)</td>
+                        <td>False Positive (FP)<br>(Type I Error)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Positive</strong></td>
+                        <td>False Negative (FN)<br>(Type II Error)</td>
+                        <td>True Positive (TP)</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Example:</strong> A model predicts whether 100 emails are spam (Positive) or not spam (Negative).</p>
+                <ul>
+                    <li>Actual: 90 are not spam, 10 are spam</li>
+                    <li>Model predictions:
+                        <ul>
+                            <li>Correctly identified 85 non-spam emails as <strong>TN</strong></li>
+                            <li>Incorrectly flagged 5 non-spam emails as spam (<strong>FP</strong>)</li>
+                            <li>Correctly identified 8 spam emails as <strong>TP</strong></li>
+                            <li>Failed to catch 2 spam emails; labeled them as not spam (<strong>FN</strong>)</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <p>The confusion matrix would be:</p>
+                <table>
+                    <tr>
+                        <th></th>
+                        <th>Predicted: Not Spam</th>
+                        <th>Predicted: Spam</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Actual: Not Spam</strong></td>
+                        <td>85 (TN)</td>
+                        <td>5 (FP)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Actual: Spam</strong></td>
+                        <td>2 (FN)</td>
+                        <td>8 (TP)</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">2.</span> Calculate accuracy, TPR, FPR and precision for given confusion matrix for a classifier</p>
+            <div class="answer">
+                <p>Using the confusion matrix from the previous question:</p>
+                <table>
+                    <tr>
+                        <th></th>
+                        <th>Predicted: Not Spam</th>
+                        <th>Predicted: Spam</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Actual: Not Spam</strong></td>
+                        <td>85 (TN)</td>
+                        <td>5 (FP)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Actual: Spam</strong></td>
+                        <td>2 (FN)</td>
+                        <td>8 (TP)</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Calculations:</strong></p>
+                <ul>
+                    <li><strong>Accuracy:</strong> (TP + TN) / Total = (8 + 85) / 100 = 93/100 = 0.93 or 93%</li>
+                    <li><strong>True Positive Rate (TPR) / Recall:</strong> TP / (TP + FN) = 8 / (8 + 2) = 8/10 = 0.8 or 80%</li>
+                    <li><strong>False Positive Rate (FPR):</strong> FP / (FP + TN) = 5 / (5 + 85) = 5/90 ≈ 0.0556 or 5.56%</li>
+                    <li><strong>Precision:</strong> TP / (TP + FP) = 8 / (8 + 5) = 8/13 ≈ 0.615 or 61.5%</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">3.</span> What is FP and FN and How are they significant?</p>
+            <div class="answer">
+                <ul>
+                    <li><strong>False Positive (FP) / Type I Error:</strong> When the model incorrectly predicts the positive class (e.g., predicts spam when it's not spam)</li>
+                    <li><strong>False Negative (FN) / Type II Error:</strong> When the model incorrectly predicts the negative class (e.g., predicts not spam when it is spam)</li>
+                </ul>
+                
+                <p><strong>Significance:</strong></p>
+                <p>The cost of FP and FN errors varies by application:</p>
+                <ul>
+                    <li><strong>Medical Testing:</strong>
+                        <ul>
+                            <li>FP: Healthy person diagnosed as sick (causes anxiety, unnecessary treatment)</li>
+                            <li>FN: Sick person diagnosed as healthy (missed treatment, potentially fatal)</li>
+                            <li>Here, FNs are typically more costly</li>
+                        </ul>
+                    </li>
+                    <li><strong>Spam Filtering:</strong>
+                        <ul>
+                            <li>FP: Legitimate email marked as spam (user might miss important email)</li>
+                            <li>FN: Spam email not filtered (annoying but less critical)</li>
+                            <li>Here, FPs are typically more costly</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <p>Understanding the relative costs of FP and FN helps in selecting the right evaluation metrics and decision thresholds for a model.</p>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">4.</span> Define precision and Recall.</p>
+            <div class="answer">
+                <ul>
+                    <li><strong>Precision (Correctness):</strong> Of all instances predicted as positive, how many are actually positive?
+                        <br>Formula: Precision = TP / (TP + FP)
+                        <br>High precision means low false positives</li>
+                    <li><strong>Recall (Completeness) / True Positive Rate:</strong> Of all actual positive instances, how many did we correctly predict?
+                        <br>Formula: Recall = TP / (TP + FN)
+                        <br>High recall means low false negatives</li>
+                </ul>
+                
+                <p><strong>Trade-off:</strong> Often, increasing precision reduces recall, and vice versa. The choice depends on the problem:</p>
+                <ul>
+                    <li><strong>High Precision important:</strong> When the cost of false positives is high (e.g., recommending risky surgery)</li>
+                    <li><strong>High Recall important:</strong> When the cost of false negatives is high (e.g., identifying a fatal disease or fraud)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">5.</span> What do you mean by Type I and Type II errors?</p>
+            <div class="answer">
+                <ul>
+                    <li><strong>Type I Error (False Positive):</strong> Rejecting a true null hypothesis (claiming something is true when it's actually false)
+                        <br>Example: Convicting an innocent person</li>
+                    <li><strong>Type II Error (False Negative):</strong> Failing to reject a false null hypothesis (failing to recognize something is true)
+                        <br>Example: Acquitting a guilty person</li>
+                </ul>
+                
+                <p><strong>Relationship to Statistical Hypothesis Testing:</strong></p>
+                <p>In hypothesis testing, we have:</p>
+                <ul>
+                    <li>Null Hypothesis (H₀): Default position (e.g., "no effect", "not spam")</li>
+                    <li>Alternative Hypothesis (H₁): What we want to prove (e.g., "effect exists", "is spam")</li>
+                </ul>
+                
+                <table>
+                    <tr>
+                        <th></th>
+                        <th>H₀ is True</th>
+                        <th>H₁ is True</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Reject H₀</strong></td>
+                        <td>Type I Error (False Positive)</td>
+                        <td>Correct (True Positive)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fail to Reject H₀</strong></td>
+                        <td>Correct (True Negative)</td>
+                        <td>Type II Error (False Negative)</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">6.</span> Explain FN, FP, TN, TP with a simple example.</p>
+            <div class="answer">
+                <p>Let's use a simple medical test example for a disease:</p>
+                
+                <ul>
+                    <li><strong>True Positive (TP):</strong> Patient has the disease, and test is positive
+                        <br>→ Correctly identified illness</li>
+                    <li><strong>False Positive (FP):</strong> Patient does not have the disease, but test is positive
+                        <br>→ False alarm, unnecessary worry</li>
+                    <li><strong>True Negative (TN):</strong> Patient does not have the disease, and test is negative
+                        <br>→ Correctly identified health</li>
+                    <li><strong>False Negative (FN):</strong> Patient has the disease, but test is negative
+                        <br>→ Missed diagnosis, potentially dangerous</li>
+                </ul>
+                
+                <p><strong>Example Scenario:</strong></p>
+                <p>100 people are tested for a disease that actually affects 10 people:</p>
+                <ul>
+                    <li>TP: 8 sick people correctly identified</li>
+                    <li>FN: 2 sick people missed by the test</li>
+                    <li>TN: 85 healthy people correctly identified</li>
+                    <li>FP: 5 healthy people incorrectly flagged as sick</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="question">
+            <p><span class="question-number">7.</span> What is ROC curve? What does ROC represent?</p>
+            <div class="answer">
+                <p>The <strong>ROC curve (Receiver Operating Characteristic curve)</strong> is a graphical plot that illustrates the diagnostic ability of a binary classifier as its discrimination threshold is varied.</p>
+                
+                <p><strong>What it represents:</strong></p>
+                <ul>
+                    <li>Plots the <strong>True Positive Rate (TPR)</strong> against the <strong>False Positive Rate (FPR)</strong> at various threshold settings</li>
+                    <li>TPR = Recall = TP / (TP + FN)</li>
+                    <li>FPR = FP / (FP + TN)</li>
+                    <li>Shows the trade-off between sensitivity (TPR) and specificity (1 - FPR)</li>
+                </ul>
+                
+                <p><strong>Interpretation:</strong></p>
+                <ul>
+                    <li>The closer the curve follows the left-hand border and then the top border, the better the classifier</li>
+                    <li>The closer the curve comes to the 45-degree diagonal, the worse the classifier</li>
+                    <li>The <strong>Area Under the Curve (AUC)</strong> provides a single measure of overall performance
+                        <ul>
+                            <li>AUC = 1.0: Perfect classifier</li>
+                            <li>AUC = 0.5: No better than random guessing</li>
+                            <li>AUC between 0.5 and 1.0: The higher the value, the better</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <p><strong>Usefulness:</strong></p>
+                <ul>
+                    <li>ROC curves are useful for comparing different classifiers</li>
+                    <li>They are especially valuable when dealing with imbalanced datasets</li>
+                    <li>Help in selecting the optimal threshold based on the relative costs of FP and FN errors</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Machine Learning Assignment Solutions - BCA 8th Semester</p>
+        <p>This document contains complete answers to all assignment questions and can be viewed offline.</p>
+        <p>Save this page as an HTML file to access it without an internet connection.</p>
+    </div>
+
+    <script>
+        // Simple script to make the page more interactive
+        document.addEventListener('DOMContentLoaded', function() {
+            const answers = document.querySelectorAll('.answer');
+            
+            // Initially hide all answers
+            answers.forEach(answer => {
+                answer.style.display = 'none';
+            });
+            
+            // Add toggle buttons to each question
+            const questions = document.querySelectorAll('.question');
+            
+            questions.forEach(question => {
+                const toggleBtn = document.createElement('button');
+                toggleBtn.className = 'toggle-btn';
+                toggleBtn.textContent = 'Show Answer';
+                question.appendChild(toggleBtn);
+                
+                toggleBtn.addEventListener('click', function() {
+                    const answer = this.parentNode.querySelector('.answer');
+                    if (answer.style.display === 'none') {
+                        answer.style.display = 'block';
+                        this.textContent = 'Hide Answer';
+                    } else {
+                        answer.style.display = 'none';
+                        this.textContent = 'Show Answer';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
